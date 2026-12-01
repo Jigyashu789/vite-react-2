@@ -1,8 +1,24 @@
-# React + Vite
+# 3D Rotating Cylinder (React Three Fiber)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small 3D scene built with React, Vite and React Three Fiber: a lit, shaded cylinder that rotates continuously, with orbit controls to rotate, pan and zoom the camera.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and drag to orbit, scroll to zoom.
+
+## Stack
+
+React 18 · Vite · three.js · @react-three/fiber · @react-three/drei (`OrbitControls`)
+
+## Lessons learned
+
+Bugs fixed while building this:
+
+- **Geometry name typo**: `<cyclinderGeometry />` silently renders nothing. The intrinsic element is `<cylinderGeometry />`.
+- **Hex colors need `#`**: `args={['F0F0F0']}` is ignored. Use `args={['#F0F0F0']}`.
+- **Light intensity**: an intensity of 10 blows out the scene. Start around 1 and tune from there.
